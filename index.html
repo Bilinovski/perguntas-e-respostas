@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Avaliação - Série De Sangue e Cinzas & Carne e Fogo</title>
+<style>
+    body {
+        background-color: #f4e6f8; /* Lilás bem claro */
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #4b2b4f;
+    }
+    header {
+        background-color: #d8bfe6; /* Lilás médio */
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 1.4em;
+        font-weight: bold;
+    }
+    main {
+        max-width: 900px;
+        margin: auto;
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+        color: #4b2b4f;
+    }
+    .pergunta {
+        margin: 15px 0 5px 0;
+        font-weight: bold;
+    }
+    .alternativas label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    button {
+        background-color: #d8bfe6;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #c7a6d6;
+    }
+    .resultado {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Aluna: Ana Lucia Bilinovski - Nº 02
+</header>
+
+<main>
+    <h1>Avaliação - Série De Sangue e Cinzas & Carne e Fogo</h1>
+    <div id="containerPerguntas"></div>
+    <button onclick="enviarAvaliacao()">Enviar Avaliação</button>
+    <div id="resultadoFinal" class="resultado"></div>
+</main>
+
+<script>
+// Array com 24 perguntas da série
+const perguntas = [
+    { enunciado: "Quem é a protagonista de 'De Sangue e Cinzas'?", alternativas: [
+        { texto: "Poppy Balfour", correta: true },
+        { texto: "Seraphena Mierel", correta: false },
+        { texto: "Sotoria", correta: false },
+        { texto: "Isbeth", correta: false }
+    ]},
+    { enunciado: "Qual o nome verdadeiro de Hawke?", alternativas: [
+        { texto: "Casteel Da'Neer", correta: true },
+        { texto: "Malik", correta: false },
+        { texto: "Kieran", correta: false },
+        { texto: "Casiel", correta: false }
+    ]},
+    { enunciado: "Quem é o guardião mais próximo de Poppy?", alternativas: [
+        { texto: "Kieran", correta: true },
+        { texto: "Vonetta", correta: false },
+        { texto: "Emil", correta: false },
+        { texto: "Naill", correta: false }
+    ]},
+    { enunciado: "Qual reino é governado por Isbeth?", alternativas: [
+        { texto: "Solis", correta: true },
+        { texto: "Iliseeum", correta: false },
+        { texto: "Atlantia", correta: false },
+        { texto: "Carsodonia", correta: false }
+    ]},
+    { enunciado: "Poppy é revelada como sendo uma...", alternativas: [
+        { texto: "Deusa", correta: true },
+        { texto: "Atlanteana", correta: false },
+        { texto: "Mortal comum", correta: false },
+        { texto: "Demônio", correta: false }
+    ]},
+    { enunciado: "Qual o nome do irmão de Casteel?", alternativas: [
+        { texto: "Malik", correta: true },
+        { texto: "Alastir", correta: false },
+        { texto: "Ian", correta: false },
+        { texto: "Jasper", correta: false }
+    ]},
+    { enunciado: "Seraphena Mierel é protagonista de qual série?", alternativas: [
+        { texto: "Carne e Fogo", correta: true },
+        { texto: "De Sangue e Cinzas", correta: false },
+        { texto: "Trono de Vidro", correta: false },
+        { texto: "Corte de Espinhos e Rosas", correta: false }
+    ]},
+    { enunciado: "Qual a relação entre Poppy e Seraphena?", alternativas: [
+        { texto: "Parentes distantes", correta: true },
+        { texto: "Irmãs", correta: false },
+        { texto: "Sem relação", correta: false },
+        { texto: "Rivais diretas", correta: false }
+    ]},
+    { enunciado: "O que significa a marca de Poppy?", alternativas: [
+        { texto: "Sua linhagem divina", correta: true },
+        { texto: "Uma maldição", correta: false },
+        { texto: "Um pacto", correta: false },
+        { texto: "Um juramento", correta: false }
+    ]},
+    { enunciado: "Quem traiu Casteel e Poppy em 'O Reino dos Ossos Dourados'?", alternativas: [
+        { texto: "Alastir", correta: true },
+        { texto: "Vonetta", correta: false },
+        { texto: "Naill", correta: false },
+        { texto: "Jasper", correta: false }
+    ]},
+    { enunciado: "Qual a raça de Kieran?", alternativas: [
+        { texto: "Wolven", correta: true },
+        { texto: "Atlanteano", correta: false },
+        { texto: "Vampyr", correta: false },
+        { texto: "Deus", correta: false }
+    ]},
+    { enunciado: "Qual o nome do reino de Seraphena?", alternativas: [
+        { texto: "Lasania", correta: true },
+        { texto: "Solis", correta: false },
+        { texto: "Iliseeum", correta: false },
+        { texto: "Atlantia", correta: false }
+    ]},
+    { enunciado: "O que é Iliseeum?", alternativas: [
+        { texto: "Terra dos Deuses", correta: true },
+        { texto: "Capital de Solis", correta: false },
+        { texto: "Floresta encantada", correta: false },
+        { texto: "Cidade Atlanteana", correta: false }
+    ]},
+    { enunciado: "Casteel é conhecido por qual apelido?", alternativas: [
+        { texto: "Príncipe dos Mortos", correta: false },
+        { texto: "Príncipe da Atlântia", correta: true },
+        { texto: "Guardião Real", correta: false },
+        { texto: "Lobo Alfa", correta: false }
+    ]},
+    { enunciado: "Quem é Isbeth na história?", alternativas: [
+        { texto: "Rainha imortal", correta: true },
+        { texto: "Deusa da guerra", correta: false },
+        { texto: "Líder Atlanteana", correta: false },
+        { texto: "Mãe de Casteel", correta: false }
+    ]},
+    { enunciado: "O que Poppy e Casteel desejam unir?", alternativas: [
+        { texto: "Os reinos de Solis e Atlântia", correta: true },
+        { texto: "Os deuses e mortais", correta: false },
+        { texto: "Todos os wolvens", correta: false },
+        { texto: "As linhagens vampíricas", correta: false }
+    ]},
+    { enunciado: "O que representa o Ascendido?", alternativas: [
+        { texto: "Criatura que bebe sangue", correta: true },
+        { texto: "Mortal comum", correta: false },
+        { texto: "Lobo", correta: false },
+        { texto: "Deus", correta: false }
+    ]},
+    { enunciado: "Quem é o par romântico de Seraphena?", alternativas: [
+        { texto: "Nyktos", correta: true },
+        { texto: "Malik", correta: false },
+        { texto: "Casteel", correta: false },
+        { texto: "Ian", correta: false }
+    ]},
+    { enunciado: "Nyktos é o deus de...", alternativas: [
+        { texto: "Morte", correta: true },
+        { texto: "Luz", correta: false },
+        { texto: "Sangue", correta: false },
+        { texto: "Tempo", correta: false }
+    ]},
+    { enunciado: "Em 'Carne e Fogo', o que Sera deve fazer para sobreviver?", alternativas: [
+        { texto: "Cumprir um pacto com Nyktos", correta: true },
+        { texto: "Matar Poppy", correta: false },
+        { texto: "Proteger Solis", correta: false },
+        { texto: "Trair Lasania", correta: false }
+    ]},
+    { enunciado: "Qual criatura protege Poppy em batalha?", alternativas: [
+        { texto: "Kieran", correta: true },
+        { texto: "Vonetta", correta: false },
+        { texto: "Naill", correta: false },
+        { texto: "Casiel", correta: false }
+    ]},
+    { enunciado: "O que é a Coroa de Ossos Dourados?", alternativas: [
+        { texto: "Símbolo do trono", correta: true },
+        { texto: "Artefato mágico", correta: false },
+        { texto: "Arma lendária", correta: false },
+        { texto: "Relíquia sagrada", correta: false }
+    ]},
+    { enunciado: "Quem é o autor da série?", alternativas: [
+        { texto: "Jennifer L. Armentrout", correta: true },
+        { texto: "Sarah J. Maas", correta: false },
+        { texto: "Leigh Bardugo", correta: false },
+        { texto: "Cassandra Clare", correta: false }
+    ]},
+    { enunciado: "Qual é o maior conflito de Poppy?", alternativas: [
+        { texto: "Aceitar seu destino como deusa", correta: true },
+        { texto: "Proteger Nyktos", correta: false },
+        { texto: "Trair Casteel", correta: false },
+        { texto: "Fugir de Solis", correta: false }
+    ]}
+];
+
+// Função para mostrar perguntas no DOM
+function mostraPerguntas() {
+    const container = document.getElementById("containerPerguntas");
+    container.innerHTML = "";
+    perguntas.forEach((pergunta, i) => {
+        const p = document.createElement("div");
+        p.classList.add("pergunta");
+        p.textContent = `${i + 1}. ${pergunta.enunciado}`;
+        container.appendChild(p);
+
+        const alt = document.createElement("div");
+        alt.classList.add("alternativas");
+        mostraAlternativas(pergunta, i, alt);
+        container.appendChild(alt);
+    });
+}
+
+// Função para gerar alternativas
+function mostraAlternativas(pergunta, indexPergunta, containerAlternativas) {
+    pergunta.alternativas.forEach((alt, indexAlt) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `pergunta${indexPergunta}`;
+        input.value = indexAlt;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(alt.texto));
+        containerAlternativas.appendChild(label);
+    });
+}
+
+// Função para enviar avaliação
+function enviarAvaliacao() {
+    let pontos = 0;
+    perguntas.forEach((pergunta, i) => {
+        const radios = document.getElementsByName(`pergunta${i}`);
+        radios.forEach((radio, indexAlt) => {
+            if (radio.checked && pergunta.alternativas[indexAlt].correta) {
+                pontos++;
+            }
+        });
+    });
+
+    const res = document.getElementById("resultadoFinal");
+    let mensagem = `Você acertou ${pontos} de ${perguntas.length} perguntas!`;
+    if (pontos === perguntas.length) {
+        mensagem += " 🌟 Perfeito! Você é uma verdadeira Guardiã da história!";
+    } else if (pontos >= 18) {
+        mensagem += " 💜 Ótimo! Você conhece muito sobre esse universo.";
+    } else if (pontos >= 10) {
+        mensagem += " 📚 Bom! Mas ainda dá pra melhorar.";
+    } else {
+        mensagem += " ❌ Precisa revisar a série.";
+    }
+    res.textContent = mensagem;
+}
+
+// Inicializa
+mostraPerguntas();
+</script>
+
+</body>
+</html>
